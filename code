@@ -1,0 +1,139 @@
+public class DoublyNode {
+    int iData;
+    DoublyNode next;
+    DoublyNode previous;
+
+    public DoublyNode(int iData) {
+        this.iData = iData;
+        this.next = null;
+        this.previous = null;
+    }
+    
+    
+    
+    
+}
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author ADMIN
+ */
+public class DoublyLinkedList {
+    
+    private DoublyNode first;
+    private DoublyNode last;
+
+    public DoublyLinkedList() {
+        this.first = null;
+        this.last = null;
+    }
+    
+    public boolean isEmpty(){
+        return (first==null);
+    }
+    
+    public void addtoFirst(int data){
+        DoublyNode newNode = new DoublyNode(data);
+        
+        if(isEmpty()){
+            first=last=newNode;
+        }
+        else{
+            newNode.next=first;
+            first.previous=newNode;
+            first=newNode;
+        }
+    }
+    
+    public void addtoLast(int data){
+        DoublyNode newNode = new DoublyNode(data);
+        
+        if(isEmpty()){
+            first=last=newNode;
+        }
+        else{
+            newNode.previous=last;
+            last.next=newNode;
+            last=newNode;
+        }
+    }
+    
+    public void RemovefromHead(){
+        if(isEmpty()){
+            System.out.println("List Empty");
+        }
+        else{
+            if(first==last){
+                first=last=null;
+            }
+            else{
+                first=first.next;
+                first.previous=null;
+            }
+        }
+    }
+    
+    public void removefromTail(){
+        if (isEmpty()){
+            System.out.println("List empty");
+        }
+        else{
+            if(first==last){
+                first=last=null;
+            }
+            else{
+                last=last.previous;
+                last.next=null;
+            }
+        }
+    }
+    
+    public void printHtoT(){
+        System.out.println("Print from Head to tail...");
+        DoublyNode current = first;
+        while(current!= null){
+            System.out.println(" "+current.iData);
+            current=current.next;
+        }
+        System.out.println(" ");
+    }
+    
+    public void printTtoH(){
+        System.out.println("Print from tail to head...");
+        DoublyNode current = last;
+        while(current !=null){
+            System.out.println(" "+current.iData);
+            current = current.previous;
+            
+        }
+        System.out.println(" ");
+    }
+    
+    
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        DoublyLinkedList list = new DoublyLinkedList();
+        
+        list.addtoFirst(10);
+        list.addtoFirst(20);
+        list.addtoFirst(30);
+        list.addtoLast(40);
+        list.addtoLast(50);
+        list.addtoLast(60);
+        
+        list.printHtoT();
+        list.printTtoH();
+        
+        list.RemovefromHead();
+        list.removefromTail();
+    }
+    
+}
